@@ -148,3 +148,11 @@ unless you pick an OpenAI voice. `data/` and `samples/` are in `.gitignore`.
 Models live in `models/` (~2.2 GB: Kokoro, OpenVoice, Seed-VC and its Hugging Face cache in
 `models/hf`) and code in `vendor/`. The project lives on the external drive; if you move it,
 recreate `.venv` (`python3 -m venv .venv && .venv/bin/pip install -r requirements.txt`).
+
+## License
+
+[MIT](LICENSE), except for third-party pieces that keep their own licenses:
+
+- `frontend/src/components/animations/`: [Svelte Animations](https://sv-animations.vercel.app), MIT (see its `LICENSE`).
+- `patches/seed-vc-bigvgan.patch`: a change to [Seed-VC](https://github.com/Plachtaa/seed-vc), GPL-3.0 like the code it patches.
+- The models and `vendor/` code are not in this repository; each is downloaded separately under its own license (see [Getting started](docs/GETTING-STARTED.md)).
