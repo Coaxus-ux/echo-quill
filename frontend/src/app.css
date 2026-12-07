@@ -1,0 +1,99 @@
+/* Paper and ink, like the page on the Kindle beside it. One accent: the
+   highlighter on the words the guide is pointing at. Green/amber/red appear
+   only as score state. Literata was drawn for reading on screens. */
+@import "@fontsource-variable/literata/opsz.css";
+/* Tailwind for the animation components only: theme and utilities, no
+   preflight, so it doesn't reset the app's own styles below. */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+:root {
+  --paper: #f7f4ee;
+  --panel: #fffdf9;
+  --ink: #1f1d1a;
+  --muted: #625d55;
+  --past: #706a63; /* read lines: 4.9:1 on paper */
+  --ahead: #8a847a; /* unread words, large text only: 3.4:1 */
+  --line: #ddd7cc;
+  --hi: #f6dc7a;
+  --good: #24704a;
+  --mid: #8f5708;
+  --bad: #b23333;
+  --btn: #1f1d1a;
+  --btn-ink: #fffdf9;
+  --focus: #1f5fbf;
+  --serif: "Literata Variable", "Iowan Old Style", Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ipa: "Doulos SIL", "Charis SIL", "Lucida Grande", sans-serif;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #1b1a18;
+    --panel: #23221f;
+    --ink: #ece7dd;
+    --muted: #a8a196;
+    --past: #9c958a;
+    --ahead: #807a70;
+    --line: #3a3733;
+    --hi: #6b5a1c;
+    --good: #5cc28b;
+    --mid: #e0a548;
+    --bad: #ee7a72;
+    --btn: #ece7dd;
+    --btn-ink: #1b1a18;
+    --focus: #7fb0ff;
+  }
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.45 var(--sans); }
+button, select, input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 44px; padding: 0 16px; border-radius: 8px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--panel); text-decoration: none;
+}
+.btn:hover:not(:disabled) { border-color: var(--muted); }
+.btn:disabled { opacity: .45; cursor: default; }
+.btn.primary { background: var(--btn); color: var(--btn-ink); border-color: var(--btn); }
+.btn.quiet { background: var(--paper); }
+.link {
+  border: none; background: none; padding: 0 8px; min-height: 44px; cursor: pointer;
+  text-decoration: underline; text-underline-offset: 3px; color: var(--muted);
+}
+.icon-btn {
+  width: 44px; height: 44px; border: none; background: none; border-radius: 22px;
+  display: grid; place-items: center; cursor: pointer;
+}
+.icon-btn:hover:not(:disabled) { background: color-mix(in srgb, var(--ink) 8%, transparent); }
+.icon-btn:disabled { opacity: .4; cursor: default; }
+.muted { color: var(--muted); }
+.note { color: var(--muted); font-size: 13px; line-height: 1.5; }
+.err { color: var(--bad); }
+.ipa { font-family: var(--ipa); }
+.tnum { font-variant-numeric: tabular-nums; }
+
+/* score bars, shared by the rail, the drawer and the report */
+.subs { margin: 0; display: grid; grid-template-columns: 92px minmax(0, 1fr) 2.2em; gap: 10px; align-items: center; font-size: 14px; }
+.subs dt { color: var(--muted); }
+.subs dd { margin: 0; }
+.subs .bar { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
+.subs .bar i { display: block; height: 100%; background: var(--ink); }
+.subs .v { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+.score-g { color: var(--good); } .score-m { color: var(--mid); } .score-b { color: var(--bad); }
+
+dialog {
+  border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--ink);
+  padding: 0; max-width: 94vw;
+}
+dialog::backdrop { background: rgb(0 0 0 / .35); }
+.dlg { padding: 24px; width: min(620px, 94vw); display: flex; flex-direction: column; gap: 14px; }
+.dlg h2 { font-family: var(--serif); margin: 0; font-weight: 600; font-size: 24px; }
+.dlg p { margin: 0; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.spacer { flex: 1; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }

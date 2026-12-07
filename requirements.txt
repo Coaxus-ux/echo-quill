@@ -1,0 +1,26 @@
+fastapi
+uvicorn[standard]
+python-multipart
+python-dotenv
+ebooklib
+beautifulsoup4
+lxml
+numpy
+scipy
+soundfile
+librosa
+torch
+kokoro-onnx
+openai
+# Seed-VC (voice cloning); its code lives in vendor/seed-vc
+torchaudio
+transformers
+munch
+einops
+matplotlib
+tqdm
+descript-audio-codec
+protobuf>=4.25.8  # descript-audio-codec pins an old one that breaks onnxruntime; newer works
+# only for scripts/compare_cloning.py
+resemblyzer
+setuptools<81

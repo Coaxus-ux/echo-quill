@@ -1,0 +1,55 @@
+# ── Personal data (never commit) ───────────────────────────────
+# Uploaded books, your recordings, your voice profile, sessions and audio cache
+data/
+# Cloning comparisons: they hold your voice, clones of it, and the test EPUB
+samples/
+
+# Safety net: audio, voice profiles and books in any folder
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.ogg
+*.opus
+*.webm
+*.aac
+*.pt
+*.pth
+*.epub
+*.mobi
+*.azw
+*.azw3
+*.pdf
+
+# ── Downloaded models (GB, downloaded again) ───────────────────
+models/
+vendor/
+*.onnx
+*.bin
+*.safetensors
+
+# ── Secrets ────────────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+
+# ── Python ─────────────────────────────────────────────────────
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# ── Frontend ───────────────────────────────────────────────────
+frontend/node_modules/
+frontend/dist/
+
+# ── System / editor ────────────────────────────────────────────
+.DS_Store
+._*
+.vscode/
+.idea/
+*.log
+
+# Local Claude Code settings (launch.json is committed)
+.claude/settings.local.json
