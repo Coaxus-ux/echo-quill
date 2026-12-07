@@ -84,7 +84,10 @@
   .stage-wrap { flex: 1; min-width: 0; overflow-y: auto; position: relative; padding: 0 56px; overscroll-behavior: contain; scrollbar-width: none; }
   .stage-wrap::-webkit-scrollbar { display: none; }
   .state { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px;
-    min-height: 56px; padding: 16px 0 12px; background: linear-gradient(var(--paper) 75%, transparent); }
+    min-height: 56px; padding: 16px 0 12px; background: var(--paper); }
+  /* Opaque behind the text (a hint can wrap to two lines), fading out below it. */
+  .state::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 20px; pointer-events: none;
+    background: linear-gradient(var(--paper), transparent); }
   .st { font-weight: 600; font-size: 16px; }
   .st.waiting { color: var(--mid); }
   .st.err { color: var(--bad); }
