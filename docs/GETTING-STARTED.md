@@ -28,11 +28,11 @@ or Safari, and a microphone. Headphones are recommended (some modes require them
 ## 1. Code and Python environment
 
 ```bash
-git clone <repo-url> pron-helper
+git clone https://github.com/Coaxus-ux/echo-quill.git
 ```
 
 ```bash
-cd pron-helper
+cd echo-quill
 ```
 
 ```bash
