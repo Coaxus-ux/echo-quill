@@ -1,9 +1,23 @@
 # Pron Helper
 
+[![License: MIT](https://img.shields.io/github/license/Coaxus-ux/echo-quill)](LICENSE)
+[![Svelte 5](https://img.shields.io/badge/Svelte-5-FF3E00?logo=svelte&logoColor=white)](https://svelte.dev)
+[![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
+[![Python 3.14](https://img.shields.io/badge/Python-3.14-3776AB?logo=python&logoColor=white)](https://www.python.org)
+[![Kokoro TTS](https://img.shields.io/badge/TTS-Kokoro--82M-6A5ACD)](https://github.com/thewh1teagle/kokoro-onnx)
+[![macOS · Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?logo=apple&logoColor=white)](docs/GETTING-STARTED.md#0-requirements)
+[![UI languages: 6](https://img.shields.io/badge/UI-en%20·%20es%20·%20pt%20·%20fr%20·%20de%20·%20it-2EA44F)](frontend/src/locales)
+[![Runs locally](https://img.shields.io/badge/data-stays%20on%20your%20machine-555555)](#data)
+
 Upload an EPUB, hear it in an American voice while you read, and record your reading to see
 how far it sounded from the reference.
 
 The interface is available in English, Spanish, Portuguese, French, German and Italian.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/reader-dark.png">
+  <img src="docs/screenshots/reader-light.png" alt="The reader: the current sentence highlighted in the book, with the mode and player controls below">
+</picture>
 
 ## Start
 
@@ -18,6 +32,45 @@ launch.
 
 Open <http://localhost:8765> in Chrome or Safari (the microphone works on `localhost`
 without HTTPS).
+
+## Screenshots
+
+The images follow your GitHub theme: light or dark, like the app follows your system.
+
+<table>
+  <tr>
+    <td width="50%">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/guide-welcome-dark.png">
+        <img src="docs/screenshots/guide-welcome-light.png" alt="First-run walkthrough: the welcome step">
+      </picture>
+      <p align="center"><b>Getting started</b>: the animated walkthrough on first launch</p>
+    </td>
+    <td width="50%">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/guide-setup-dark.png">
+        <img src="docs/screenshots/guide-setup-light.png" alt="Walkthrough step 2: Kokoro, OpenVoice and Seed-VC installed, OpenAI not configured">
+      </picture>
+      <p align="center"><b>Installation check</b>: what the server found, and how to add what's missing</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/library-dark.png">
+        <img src="docs/screenshots/library-light.png" alt="The library: two books and the EPUB upload area">
+      </picture>
+      <p align="center"><b>Library</b>: upload a DRM-free EPUB</p>
+    </td>
+    <td width="50%">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/voice-dark.png">
+        <img src="docs/screenshots/voice-light.png" alt="The My voice dialog: a passage to read aloud, its language and the Record button">
+      </picture>
+      <p align="center"><b>My voice</b>: read ~25 s once to hear the reference in your timbre</p>
+    </td>
+  </tr>
+</table>
 
 ## How to use it
 
